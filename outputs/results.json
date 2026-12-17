@@ -1,0 +1,153 @@
+{
+  "A_report_error": {
+    "measured": 3.952,
+    "true_value": 3.8,
+    "absolute_error": 0.15200000000000014,
+    "relative_error": 0.040000000000000036,
+    "percent_error": 4.0000000000000036,
+    "tolerance_pct": 5.0,
+    "accepted": true,
+    "verdict": "ACCEPTED: 4.00% <= 5%"
+  },
+  "B_interpolation": {
+    "inside_estimates": {
+      "17.0": {
+        "value": 2.9509499999999997,
+        "kind": "interpolation",
+        "bracket": [
+          16.0,
+          18.0
+        ],
+        "error_estimate": 0.032916666666666705,
+        "note": "inside the data range"
+      }
+    },
+    "outside": {
+      "value": 3.9669000000000008,
+      "kind": "extrapolation",
+      "bracket": [
+        47.0,
+        48.0
+      ],
+      "error_estimate": 4.173999999999998,
+      "note": "OUTSIDE the data range: trend is assumed to continue; low confidence"
+    }
+  },
+  "C_trend": {
+    "power_a": 1.8024633469387754,
+    "power_b": 0.07006066836734694,
+    "power_sse": 0.7806132637038269,
+    "queue_A": 199.90192231953833,
+    "queue_k": 0.09996722559892626
+  },
+  "D_roots": {
+    "queue_sla_bisection": {
+      "root": 23.028493294492364,
+      "iterations": 33,
+      "error_bound": 5.587935447692871e-09,
+      "residual": 1.2371650370823772e-09,
+      "converged": true,
+      "method": "bisection"
+    },
+    "queue_sla_newton": {
+      "root": 23.028493293873577,
+      "iterations": 8,
+      "error_bound": 3.552713678800501e-15,
+      "residual": 3.552713678800501e-15,
+      "converged": true,
+      "method": "newton"
+    },
+    "power_cap_bisection": {
+      "root": 45.63953966461122,
+      "iterations": 33,
+      "error_bound": 5.587935447692871e-09,
+      "residual": 1.8052137562563075e-10,
+      "converged": true,
+      "method": "bisection"
+    },
+    "power_cap_newton": {
+      "root": 45.63953966718786,
+      "iterations": 2,
+      "error_bound": 0.0,
+      "residual": 0.0,
+      "converged": true,
+      "method": "newton"
+    }
+  },
+  "E_h_study": [
+    {
+      "h": 0.1,
+      "forward": -7.320923199838063,
+      "forward_error": 0.036665623590783625,
+      "forward_rel_error": 0.004983374916797321,
+      "central": -7.357711450522331,
+      "central_error": 0.0001226270934839846,
+      "central_rel_error": 1.6666749994713194e-05
+    },
+    {
+      "h": 1e-05,
+      "forward": -7.357585144518452,
+      "forward_error": 3.678910394988577e-06,
+      "forward_rel_error": 5.000157637613269e-07,
+      "central": -7.357588822998195,
+      "central_error": 4.306519585384194e-10,
+      "central_rel_error": 5.853166966426418e-11
+    },
+    {
+      "h": 1e-12,
+      "forward": -7.37543359718984,
+      "forward_error": 0.01784477376099325,
+      "forward_rel_error": 0.002425356212373536,
+      "central": -7.361222742474638,
+      "central_error": 0.003633919045791245,
+      "central_rel_error": 0.0004939008054132787
+    }
+  ],
+  "E_rates": {
+    "dQ_dt_at_t10": -8.035000000000004,
+    "dP_dt_at_t10": 0.09105000000000008
+  },
+  "F_energy": {
+    "trapezoid_kWh": 2.786294166666667,
+    "simpson_kWh": 2.7873044444444446,
+    "richardson_error": 0.001010277777777772
+  },
+  "G_ode": [
+    {
+      "method": "euler",
+      "h": 0.5,
+      "steps": 20,
+      "final": 71.6867520126162,
+      "exact_final": 73.5639136535711,
+      "final_error": 1.8771616409549097,
+      "max_error": 1.8771616409549097
+    },
+    {
+      "method": "rk4",
+      "h": 0.5,
+      "steps": 20,
+      "final": 73.56391764154412,
+      "exact_final": 73.5639136535711,
+      "final_error": 3.987973016705837e-06,
+      "max_error": 3.987973016705837e-06
+    },
+    {
+      "method": "euler",
+      "h": 0.1,
+      "steps": 100,
+      "final": 73.19479607175374,
+      "exact_final": 73.5639136535711,
+      "final_error": 0.3691175818173633,
+      "max_error": 0.3691175818173633
+    },
+    {
+      "method": "rk4",
+      "h": 0.1,
+      "steps": 100,
+      "final": 73.56391365974258,
+      "exact_final": 73.5639136535711,
+      "final_error": 6.171475774863211e-09,
+      "max_error": 6.171475774863211e-09
+    }
+  ]
+}

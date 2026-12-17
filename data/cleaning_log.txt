@@ -1,0 +1,6 @@
+read 50 raw rows from data_raw.csv
+rows were out of time order -> sorted by t_min
+duplicate timestamp t=25 min -> later copy removed
+t=17: power_kW is missing -> flagged, NOT filled
+spacing is uniform: h = 1 min
+wrote 49 clean rows to data.csv

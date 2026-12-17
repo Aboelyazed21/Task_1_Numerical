@@ -1,0 +1,74 @@
+Loaded 49 readings, t = 0..48 min, step 1 min
+Missing power at t = [17.0] min (flagged, not silently filled)
+
+========================================================================
+A. Measurement confidence  (report_error)
+========================================================================
+sensor 3.952 kW vs reference 3.8 kW at t=30 min
+absolute 0.1520 kW | relative 0.0400 | percent 4.00% | ACCEPTED: 4.00% <= 5%
+
+========================================================================
+B. The gap  (interpolate)
+========================================================================
+INSIDE  t=17: P = 2.9509 kW  (interpolation, estimated error ~0.0329 kW)
+        validation vs noise-free truth: 2.9095 kW
+OUTSIDE t=52: P = 3.9669 kW  (extrapolation, estimated error ~4.1740 kW)
+        validation vs noise-free truth: 5.6920 kW
+=> confidence gap: the extrapolated estimate has a much larger error estimate and assumes the trend continues.
+
+========================================================================
+C. The trend  (line_fit, fit_exponential)
+========================================================================
+Power: P = 1.8025 + 0.0701 t   SSE = 0.7806   R^2 = 0.9840
+  slope 0.0701 kW per minute = 4.20 kW per hour (residuals curve upward: true growth is mildly convex, a line is an approximation)
+Queue: Q = 199.90 * exp(-0.1000 t)  (decay rate k = 0.1000 per min, ln-fit SSE = 0.01822)
+
+========================================================================
+D. The decision point  (bisection vs Newton)
+========================================================================
+Queue reaches 20 requests (recovery) at:
+  bisection t = 23.028493 min  in 33 iterations (error bound 5.6e-09)
+  newton    t = 23.028493 min  in 8 iterations
+Power crosses the 5 kW cap (from the fitted line) at t = 45.640 min (bisection 33 it., newton 2 it.)
+  noise-free truth crosses it at t ~ 44.582 min -> the linear model is biased for this convex data
+[required case 3] invalid bracket rejected: no sign change on [30.0, 48.0]: f(a)=-10.04, f(b)=-18.35; bisection cannot guarantee a root
+
+========================================================================
+E. The rate of change  (finite differences)
+========================================================================
+dQ/dt at t=10 (central, h=1 min): -8.035 requests/min; model value -7.354
+  (the sampled estimate is ~9% off the model rate: differentiation amplifies the 2% data noise, since the noise is divided by 2h)
+dP/dt at t=10 (central, h=1 min): 0.0911 kW/min
+h study on f(t) = 200 exp(-0.1 t) at t = 10 (exact f' = -7.3575888234):
+         h    forward err    central err
+     1e-01      3.667e-02      1.226e-04
+     1e-05      3.679e-06      4.307e-10
+     1e-12      1.784e-02      3.634e-03
+  h=1e-1: truncation dominates | h=1e-5: near the sweet spot | h=1e-12: rounding dominates
+
+========================================================================
+F. Accumulated energy  (trapz, simpson)
+========================================================================
+Energy over 48 min:  trapezoid = 2.78629 kWh   simpson = 2.78730 kWh
+  difference 1.01e-03 kWh; Richardson estimate of the trapezoid error 1.01e-03 kWh
+  exact integral of the noise-free truth = 2.77120 kWh -> sensor noise (2%) dominates the method error
+[required case 4] odd number of intervals rejected: Simpson needs an even number of intervals, got 47
+
+========================================================================
+G. Forecast  (Euler vs RK4)
+========================================================================
+Model Q' = -0.1000 Q, Q(0) = 199.90; error at t = 10 min against the exact solution
+  method     h  steps      Q(10)      exact       error
+   euler   0.5     20   71.68675   73.56391    1.88e+00
+     rk4   0.5     20   73.56392   73.56391    3.99e-06
+   euler   0.1    100   73.19480   73.56391    3.69e-01
+     rk4   0.1    100   73.56391   73.56391    6.17e-09
+
+========================================================================
+Decision memo
+========================================================================
+* Queue is expected to fall below 20 requests at t = 23.0 min (+/- model uncertainty; both root finders agree).
+* Power rises 4.20 kW per hour; energy so far 2.787 kWh. Cap check: linear trend says 46 min, noise-free truth says 45 min.
+* Sensitivity: the decision times depend on the fitted k and slope, which carry 2% data noise. Re-run with another noise seed to see how much they move.
+
+Saved /mnt/data/_extract_tmp/Integrated_Numerical_Monitor_Submission/outputs/results.json and figures in /mnt/data/_extract_tmp/Integrated_Numerical_Monitor_Submission/outputs/figures

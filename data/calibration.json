@@ -1,0 +1,7 @@
+{
+  "t_min": 30,
+  "sensor_kW": 3.952,
+  "reference_kW": 3.8,
+  "tolerance_pct": 5.0,
+  "note": "sensor compared against a calibrated reference meter"
+}
